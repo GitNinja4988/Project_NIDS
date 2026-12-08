@@ -1,0 +1,147 @@
+{
+  "model": "iforest",
+  "split": "lofo:dos",
+  "dataset": "unsw",
+  "scope": "sample",
+  "seed": 0,
+  "tag": "",
+  "auroc": 0.7067668557154849,
+  "auprc": 0.8615816851828643,
+  "attack_prevalence_test": 0.7402663934426229,
+  "threshold": 0.5855719213229874,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.05259515570934256,
+  "test_fpr_at_threshold": 0.011834319526627219,
+  "per_family_recall": {
+    "analysis": {
+      "recall": 0.029411764705882353,
+      "n": 68
+    },
+    "backdoor": {
+      "recall": 0.0,
+      "n": 53
+    },
+    "dos": {
+      "recall": 0.017110266159695818,
+      "n": 526
+    },
+    "exploits": {
+      "recall": 0.005154639175257732,
+      "n": 194
+    },
+    "fuzzers": {
+      "recall": 0.018867924528301886,
+      "n": 159
+    },
+    "generic": {
+      "recall": 0.6161616161616161,
+      "n": 99
+    },
+    "reconnaissance": {
+      "recall": 0.0,
+      "n": 105
+    },
+    "shellcode": {
+      "recall": 0.0,
+      "n": 217
+    },
+    "worms": {
+      "recall": 0.0,
+      "n": 24
+    }
+  },
+  "val_fpr_at_threshold": 0.009861932938856016,
+  "val_auroc": 0.6729921298966712,
+  "heldout_family": "dos",
+  "heldout_recall": 0.017110266159695818,
+  "fit_seconds": 0.127,
+  "score_seconds": 0.035,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      2364
+    ],
+    "allowed_rows": [
+      2364,
+      6628
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": false,
+    "contamination": "auto",
+    "max_features": 1.0,
+    "max_samples": 1024,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "lofo:dos",
+    "dataset": "unsw",
+    "scope": "sample",
+    "seed": 0,
+    "heldout_family": "dos",
+    "n_features": 42,
+    "train": {
+      "n": 6628,
+      "n_attack": 4264,
+      "families": {
+        "benign": 2364,
+        "shellcode": 1012,
+        "exploits": 901,
+        "fuzzers": 738,
+        "reconnaissance": 485,
+        "generic": 457,
+        "analysis": 315,
+        "backdoor": 245,
+        "worms": 111
+      }
+    },
+    "val": {
+      "n": 1420,
+      "n_attack": 913,
+      "families": {
+        "benign": 507,
+        "shellcode": 217,
+        "exploits": 193,
+        "fuzzers": 158,
+        "reconnaissance": 104,
+        "generic": 98,
+        "analysis": 67,
+        "backdoor": 52,
+        "worms": 24
+      }
+    },
+    "test": {
+      "n": 1952,
+      "n_attack": 1445,
+      "families": {
+        "dos": 526,
+        "benign": 507,
+        "shellcode": 217,
+        "exploits": 194,
+        "fuzzers": 159,
+        "reconnaissance": 105,
+        "generic": 99,
+        "analysis": 68,
+        "backdoor": 53,
+        "worms": 24
+      }
+    },
+    "heldout_rows": 526,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 0,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}

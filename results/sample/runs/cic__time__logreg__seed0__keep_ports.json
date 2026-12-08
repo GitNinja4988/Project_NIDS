@@ -1,0 +1,146 @@
+{
+  "model": "logreg",
+  "split": "time",
+  "dataset": "cic",
+  "scope": "sample",
+  "seed": 0,
+  "tag": "keep_ports",
+  "auroc": 0.5013670478556622,
+  "auprc": 0.6589611990245953,
+  "attack_prevalence_test": 0.5036538461538461,
+  "threshold": 0.7207483053207397,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.23654066437571591,
+  "test_fpr_at_threshold": 0.007942657884540875,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.0,
+      "n": 1953
+    },
+    "ddos": {
+      "recall": 0.6411205073995772,
+      "n": 1892
+    },
+    "portscan": {
+      "recall": 0.01866475233309404,
+      "n": 1393
+    }
+  },
+  "val_fpr_at_threshold": 0.009941089837997054,
+  "val_auroc": 0.9627848265103839,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 0.183,
+  "score_seconds": 0.017,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [
+      "Destination Port"
+    ],
+    "meta_columns_present": [],
+    "time_order_ok": true,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      21989,
+      21989
+    ],
+    "allowed_rows": [
+      18099,
+      21989
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 0,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false,
+    "n_iter": 77,
+    "converged": true
+  },
+  "split_summary": {
+    "name": "time",
+    "dataset": "cic",
+    "scope": "sample",
+    "seed": 0,
+    "heldout_family": null,
+    "n_features": 77,
+    "train": {
+      "n": 21989,
+      "n_attack": 3890,
+      "families": {
+        "benign": 18099,
+        "dos": 3358,
+        "brute_force": 521,
+        "heartbleed": 11
+      }
+    },
+    "val": {
+      "n": 7611,
+      "n_attack": 2179,
+      "families": {
+        "benign": 5432,
+        "web_attack": 2143,
+        "infiltration": 36
+      }
+    },
+    "test": {
+      "n": 10400,
+      "n_attack": 5238,
+      "families": {
+        "benign": 5162,
+        "botnet": 1953,
+        "ddos": 1892,
+        "portscan": 1393
+      }
+    },
+    "days": {
+      "train": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "val": [
+        "Thu"
+      ],
+      "test": [
+        "Fri"
+      ]
+    },
+    "days_present": {
+      "train": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "val": [
+        "Thu"
+      ],
+      "test": [
+        "Fri"
+      ]
+    },
+    "families_unseen_in_train": [
+      "botnet",
+      "ddos",
+      "portscan"
+    ],
+    "drop_ports": false,
+    "val_rows_removed_overlap_with_train": 0,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}

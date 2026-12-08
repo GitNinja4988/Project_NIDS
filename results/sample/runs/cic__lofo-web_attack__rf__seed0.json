@@ -1,0 +1,150 @@
+{
+  "model": "rf",
+  "split": "lofo:web_attack",
+  "dataset": "cic",
+  "scope": "sample",
+  "seed": 0,
+  "tag": "",
+  "auroc": 0.9660073966708751,
+  "auprc": 0.9470679904636441,
+  "attack_prevalence_test": 0.4365207995678012,
+  "threshold": 0.28133744056827026,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.3406559405940594,
+  "test_fpr_at_threshold": 0.008868648130393097,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.9900497512437811,
+      "n": 201
+    },
+    "brute_force": {
+      "recall": 1.0,
+      "n": 79
+    },
+    "ddos": {
+      "recall": 1.0,
+      "n": 284
+    },
+    "dos": {
+      "recall": 0.9940476190476191,
+      "n": 504
+    },
+    "heartbleed": {
+      "recall": 1.0,
+      "n": 2
+    },
+    "infiltration": {
+      "recall": 1.0,
+      "n": 6
+    },
+    "portscan": {
+      "recall": 1.0,
+      "n": 13
+    },
+    "web_attack": {
+      "recall": 0.007932804479701353,
+      "n": 2143
+    }
+  },
+  "val_fpr_at_threshold": 0.009891435464414958,
+  "val_auroc": 0.9996272127980629,
+  "heldout_family": "web_attack",
+  "heldout_recall": 0.007932804479701353,
+  "fit_seconds": 0.62,
+  "score_seconds": 0.059,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      26497
+    ],
+    "allowed_rows": [
+      20085,
+      26497
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "lofo:web_attack",
+    "dataset": "cic",
+    "scope": "sample",
+    "seed": 0,
+    "heldout_family": "web_attack",
+    "n_features": 76,
+    "train": {
+      "n": 26497,
+      "n_attack": 6412,
+      "families": {
+        "benign": 20085,
+        "dos": 2350,
+        "botnet": 1367,
+        "ddos": 1324,
+        "portscan": 975,
+        "brute_force": 364,
+        "infiltration": 25,
+        "heartbleed": 7
+      }
+    },
+    "val": {
+      "n": 5229,
+      "n_attack": 1084,
+      "families": {
+        "benign": 4145,
+        "dos": 504,
+        "ddos": 284,
+        "botnet": 199,
+        "brute_force": 78,
+        "portscan": 12,
+        "infiltration": 5,
+        "heartbleed": 2
+      }
+    },
+    "test": {
+      "n": 7404,
+      "n_attack": 3232,
+      "families": {
+        "benign": 4172,
+        "web_attack": 2143,
+        "dos": 504,
+        "ddos": 284,
+        "botnet": 201,
+        "brute_force": 79,
+        "portscan": 13,
+        "infiltration": 6,
+        "heartbleed": 2
+      }
+    },
+    "heldout_rows": 2143,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 450,
+    "test_rows_removed_overlap_with_train": 420
+  }
+}

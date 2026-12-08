@@ -1,0 +1,24 @@
+{
+  "job": "keep_ports",
+  "datasets": [
+    "cic"
+  ],
+  "splits": [
+    "random",
+    "time"
+  ],
+  "keep_ports": true,
+  "models": [
+    "logreg",
+    "rf",
+    "hgb",
+    "iforest",
+    "hybrid"
+  ],
+  "seeds": [
+    0
+  ],
+  "scope": "sample",
+  "elapsed_seconds": 27.38,
+  "n_runs": 10
+}

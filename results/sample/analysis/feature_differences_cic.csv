@@ -1,0 +1,9 @@
+family,n,median_ks,features_with_ks_over_0.5,most_different_features
+botnet,1953,0.28732627630233765,6,Bwd Packet Length Mean (0.65); Avg Bwd Segment Size (0.65); Average Packet Size (0.63)
+brute_force,521,0.3723143935203552,32,Bwd Header Length (0.72); Total Backward Packets (0.70); Subflow Bwd Packets (0.70)
+ddos,1892,0.37514305114746094,32,Fwd Packet Length Max (0.75); Fwd Packet Length Mean (0.74); Avg Fwd Segment Size (0.74)
+dos,3358,0.551123857498169,48,Bwd Packet Length Std (0.73); Flow IAT Mean (0.71); Flow Packets/s (0.71)
+heartbleed,11,0.7153356075286865,50,Bwd Packet Length Max (1.00); Bwd Packet Length Mean (1.00); Avg Bwd Segment Size (1.00)
+infiltration,36,0.5638861060142517,42,Fwd Packet Length Mean (0.79); Avg Fwd Segment Size (0.79); Total Length of Fwd Packets (0.78)
+portscan,1393,0.5868427753448486,45,Total Length of Fwd Packets (0.87); Subflow Fwd Bytes (0.87); Packet Length Mean (0.86)
+web_attack,2143,0.5773031711578369,47,Init_Win_bytes_backward (0.82); Fwd IAT Min (0.80); Flow Bytes/s (0.79)

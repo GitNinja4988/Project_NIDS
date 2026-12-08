@@ -1,0 +1,161 @@
+{
+  "model": "hgb",
+  "split": "lofo:reconnaissance",
+  "dataset": "unsw",
+  "scope": "sample",
+  "seed": 0,
+  "tag": "",
+  "auroc": 0.9716477195755951,
+  "auprc": 0.9882866407123763,
+  "attack_prevalence_test": 0.7578796561604585,
+  "threshold": 0.8706039915090197,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.7227473219911783,
+  "test_fpr_at_threshold": 0.029585798816568046,
+  "per_family_recall": {
+    "analysis": {
+      "recall": 0.3382352941176471,
+      "n": 68
+    },
+    "backdoor": {
+      "recall": 0.8867924528301887,
+      "n": 53
+    },
+    "dos": {
+      "recall": 0.8607594936708861,
+      "n": 79
+    },
+    "exploits": {
+      "recall": 0.9381443298969072,
+      "n": 194
+    },
+    "fuzzers": {
+      "recall": 0.2830188679245283,
+      "n": 159
+    },
+    "generic": {
+      "recall": 0.9797979797979798,
+      "n": 99
+    },
+    "reconnaissance": {
+      "recall": 0.6801152737752162,
+      "n": 694
+    },
+    "shellcode": {
+      "recall": 0.8709677419354839,
+      "n": 217
+    },
+    "worms": {
+      "recall": 1.0,
+      "n": 24
+    }
+  },
+  "val_fpr_at_threshold": 0.009861932938856016,
+  "val_auroc": 0.9809269328500098,
+  "heldout_family": "reconnaissance",
+  "heldout_recall": 0.6801152737752162,
+  "fit_seconds": 1.086,
+  "score_seconds": 0.019,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      6511
+    ],
+    "allowed_rows": [
+      2364,
+      6511
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "categorical_features": "from_dtype",
+    "class_weight": "balanced",
+    "early_stopping": true,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 300,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 0,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false,
+    "n_iter": 64,
+    "converged": true
+  },
+  "split_summary": {
+    "name": "lofo:reconnaissance",
+    "dataset": "unsw",
+    "scope": "sample",
+    "seed": 0,
+    "heldout_family": "reconnaissance",
+    "n_features": 42,
+    "train": {
+      "n": 6511,
+      "n_attack": 4147,
+      "families": {
+        "benign": 2364,
+        "shellcode": 1012,
+        "exploits": 901,
+        "fuzzers": 738,
+        "generic": 457,
+        "dos": 368,
+        "analysis": 315,
+        "backdoor": 245,
+        "worms": 111
+      }
+    },
+    "val": {
+      "n": 1395,
+      "n_attack": 888,
+      "families": {
+        "benign": 507,
+        "shellcode": 217,
+        "exploits": 193,
+        "fuzzers": 158,
+        "generic": 98,
+        "dos": 79,
+        "analysis": 67,
+        "backdoor": 52,
+        "worms": 24
+      }
+    },
+    "test": {
+      "n": 2094,
+      "n_attack": 1587,
+      "families": {
+        "reconnaissance": 694,
+        "benign": 507,
+        "shellcode": 217,
+        "exploits": 194,
+        "fuzzers": 159,
+        "generic": 99,
+        "dos": 79,
+        "analysis": 68,
+        "backdoor": 53,
+        "worms": 24
+      }
+    },
+    "heldout_rows": 694,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 0,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}

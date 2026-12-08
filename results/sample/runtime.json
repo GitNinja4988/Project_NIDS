@@ -1,0 +1,28 @@
+{
+  "job": "main",
+  "datasets": [
+    "cic",
+    "unsw"
+  ],
+  "splits": [
+    "random",
+    "time",
+    "predefined",
+    "lofo",
+    "cross"
+  ],
+  "keep_ports": false,
+  "models": [
+    "logreg",
+    "rf",
+    "hgb",
+    "iforest",
+    "hybrid"
+  ],
+  "seeds": [
+    0
+  ],
+  "scope": "sample",
+  "elapsed_seconds": 151.0,
+  "n_runs": 105
+}

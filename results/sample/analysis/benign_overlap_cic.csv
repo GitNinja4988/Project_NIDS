@@ -1,0 +1,17 @@
+family,ports_dropped,n,share_identical_to_benign
+botnet,True,1953,0.0
+brute_force,True,521,0.0
+ddos,True,1892,0.0
+dos,True,3358,0.0
+heartbleed,True,11,0.0
+infiltration,True,36,0.0
+portscan,True,1393,0.019382627422828428
+web_attack,True,2143,0.0
+botnet,False,1953,0.0
+brute_force,False,521,0.0
+ddos,False,1892,0.0
+dos,False,3358,0.0
+heartbleed,False,11,0.0
+infiltration,False,36,0.0
+portscan,False,1393,0.0
+web_attack,False,2143,0.0

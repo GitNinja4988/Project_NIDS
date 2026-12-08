@@ -1,0 +1,150 @@
+{
+  "model": "rf",
+  "split": "lofo:ddos",
+  "dataset": "cic",
+  "scope": "sample",
+  "seed": 0,
+  "tag": "",
+  "auroc": 0.9721598501035971,
+  "auprc": 0.9632159580862247,
+  "attack_prevalence_test": 0.41974965229485395,
+  "threshold": 0.3208766530200232,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.7607687210072896,
+  "test_fpr_at_threshold": 0.008868648130393097,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.9849246231155779,
+      "n": 199
+    },
+    "brute_force": {
+      "recall": 0.9873417721518988,
+      "n": 79
+    },
+    "ddos": {
+      "recall": 0.6242071881606766,
+      "n": 1892
+    },
+    "dos": {
+      "recall": 0.996031746031746,
+      "n": 504
+    },
+    "heartbleed": {
+      "recall": 1.0,
+      "n": 2
+    },
+    "infiltration": {
+      "recall": 1.0,
+      "n": 6
+    },
+    "portscan": {
+      "recall": 1.0,
+      "n": 14
+    },
+    "web_attack": {
+      "recall": 0.984472049689441,
+      "n": 322
+    }
+  },
+  "val_fpr_at_threshold": 0.009891435464414958,
+  "val_auroc": 0.9977634938428948,
+  "heldout_family": "ddos",
+  "heldout_recall": 0.6242071881606766,
+  "fit_seconds": 0.594,
+  "score_seconds": 0.06,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      26673
+    ],
+    "allowed_rows": [
+      20085,
+      26673
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "lofo:ddos",
+    "dataset": "cic",
+    "scope": "sample",
+    "seed": 0,
+    "heldout_family": "ddos",
+    "n_features": 76,
+    "train": {
+      "n": 26673,
+      "n_attack": 6588,
+      "families": {
+        "benign": 20085,
+        "dos": 2350,
+        "web_attack": 1500,
+        "botnet": 1367,
+        "portscan": 975,
+        "brute_force": 364,
+        "infiltration": 25,
+        "heartbleed": 7
+      }
+    },
+    "val": {
+      "n": 5277,
+      "n_attack": 1132,
+      "families": {
+        "benign": 4145,
+        "dos": 504,
+        "web_attack": 321,
+        "botnet": 207,
+        "brute_force": 78,
+        "portscan": 15,
+        "infiltration": 5,
+        "heartbleed": 2
+      }
+    },
+    "test": {
+      "n": 7190,
+      "n_attack": 3018,
+      "families": {
+        "benign": 4172,
+        "ddos": 1892,
+        "dos": 504,
+        "web_attack": 322,
+        "botnet": 199,
+        "brute_force": 79,
+        "portscan": 14,
+        "infiltration": 6,
+        "heartbleed": 2
+      }
+    },
+    "heldout_rows": 1892,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 439,
+    "test_rows_removed_overlap_with_train": 421
+  }
+}
