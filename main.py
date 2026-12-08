@@ -49,7 +49,7 @@ class CommandLine:
         parser.add_argument("--datasets", nargs="+", choices=cls.DATASETS)
         parser.add_argument("--splits", nargs="+", choices=cls.SPLITS)
         parser.add_argument("--models", nargs="+", default=ModelFactory.NAMES, choices=ModelFactory.NAMES)
-        parser.add_argument("--seeds", nargs="+", type=int, default=Experiment.SEEDS)
+        parser.add_argument("--seeds", nargs="+", type=int)
         parser.add_argument("--keep-ports", action="store_true")
         parser.add_argument("--name", default="")
         parser.add_argument("--resume", action="store_true")
@@ -58,6 +58,8 @@ class CommandLine:
         if args.full:
             args.scope = "full"
         del args.full
+        if args.seeds is None:
+            args.seeds = Experiment.SEEDS if args.scope == "full" else Experiment.SAMPLE_SEEDS
         return args
 
     @classmethod
@@ -142,15 +144,10 @@ class Experiments:
             print(f"[data] {d} ({self.args.scope}): {len(df):,} flows, attack share {df['y'].mean():.3f}")
         return data
 
-    def seeds(self, split_name):
-        one_seed = (self.args.scope == "sample" and not self.args.splits
-                    and split_name in Experiment.SAMPLE_ONE_SEED_SPLITS)
-        return self.args.seeds[:1] if one_seed else self.args.seeds
-
     def saved_runs(self, job, dataset):
         paths = [ResultStore.run_path(self.out_dir, d, s, m, seed, job.tag)
                  for split_name in job.splits for d, s in SplitMaker.planned(split_name, dataset)
-                 for seed in self.seeds(split_name) for m in self.args.models]
+                 for seed in self.args.seeds for m in self.args.models]
         if self.args.resume and all(p.exists() for p in paths):
             return [json.loads(p.read_text()) for p in paths]
         return None
@@ -164,7 +161,7 @@ class Experiments:
         data = self.load(needed)
         results = []
         for split_name in job.splits:
-            for seed in self.seeds(split_name):
+            for seed in self.args.seeds:
                 for split in splitter.by_name(split_name, data, dataset, seed):
                     for model_name in self.args.models:
                         results.append(self.new_run.run(split, model_name, seed, job.tag))

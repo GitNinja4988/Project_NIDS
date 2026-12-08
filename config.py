@@ -171,7 +171,7 @@ class Sampling:
 
 class Experiment:
     SEEDS = [0, 1, 2]
-    SAMPLE_ONE_SEED_SPLITS = ["lofo", "cross"]
+    SAMPLE_SEEDS = [0]
     SPLIT_FRACTIONS = (0.70, 0.15, 0.15)
     TARGET_FPR = 0.01
     LOG_TRANSFORM = True
