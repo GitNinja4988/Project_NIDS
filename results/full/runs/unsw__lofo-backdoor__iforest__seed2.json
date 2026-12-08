@@ -1,0 +1,137 @@
+{
+  "model": "iforest",
+  "split": "lofo:backdoor",
+  "dataset": "unsw",
+  "scope": "full",
+  "seed": 2,
+  "tag": "",
+  "auroc": 0.6836505090473318,
+  "auprc": 0.6432065934328479,
+  "attack_prevalence_test": 0.44329403575934223,
+  "threshold": 0.6161927888473404,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.0521099116781158,
+  "test_fpr_at_threshold": 0.009142767836211612,
+  "per_family_recall": {
+    "analysis": {
+      "recall": 0.029411764705882353,
+      "n": 68
+    },
+    "backdoor": {
+      "recall": 0.0,
+      "n": 350
+    },
+    "dos": {
+      "recall": 0.003676470588235294,
+      "n": 544
+    },
+    "exploits": {
+      "recall": 0.001571503404924044,
+      "n": 3818
+    },
+    "fuzzers": {
+      "recall": 0.006043370067543548,
+      "n": 2813
+    },
+    "generic": {
+      "recall": 0.46111619396157366,
+      "n": 1093
+    },
+    "reconnaissance": {
+      "recall": 0.0,
+      "n": 1263
+    },
+    "shellcode": {
+      "recall": 0.0,
+      "n": 217
+    },
+    "worms": {
+      "recall": 0.0,
+      "n": 24
+    }
+  },
+  "val_fpr_at_threshold": 0.009924976555173493,
+  "val_auroc": 0.6834227781548207,
+  "heldout_family": "backdoor",
+  "heldout_recall": 0.0,
+  "fit_seconds": 0.411,
+  "score_seconds": 0.221,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      59715
+    ],
+    "allowed_rows": [
+      59715,
+      105619
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {},
+  "split_summary": {
+    "name": "lofo:backdoor",
+    "dataset": "unsw",
+    "scope": "full",
+    "seed": 2,
+    "heldout_family": "backdoor",
+    "n_features": 42,
+    "train": {
+      "n": 105619,
+      "n_attack": 45904,
+      "families": {
+        "benign": 59715,
+        "exploits": 17815,
+        "fuzzers": 13124,
+        "reconnaissance": 5893,
+        "generic": 5098,
+        "dos": 2536,
+        "shellcode": 1012,
+        "analysis": 315,
+        "worms": 111
+      }
+    },
+    "val": {
+      "n": 22633,
+      "n_attack": 9837,
+      "families": {
+        "benign": 12796,
+        "exploits": 3818,
+        "fuzzers": 2812,
+        "reconnaissance": 1263,
+        "generic": 1092,
+        "dos": 544,
+        "shellcode": 217,
+        "analysis": 67,
+        "worms": 24
+      }
+    },
+    "test": {
+      "n": 22987,
+      "n_attack": 10190,
+      "families": {
+        "benign": 12797,
+        "exploits": 3818,
+        "fuzzers": 2813,
+        "reconnaissance": 1263,
+        "generic": 1093,
+        "dos": 544,
+        "backdoor": 350,
+        "shellcode": 217,
+        "analysis": 68,
+        "worms": 24
+      }
+    },
+    "heldout_rows": 350,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 0,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}

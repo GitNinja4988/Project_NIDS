@@ -1,0 +1,137 @@
+{
+  "model": "iforest",
+  "split": "time",
+  "dataset": "cic_improved",
+  "scope": "full",
+  "seed": 2,
+  "tag": "",
+  "auroc": 0.9601714131082697,
+  "auprc": 0.9354542814155297,
+  "attack_prevalence_test": 0.4942581972237737,
+  "threshold": 0.639772893415975,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.04525141644453719,
+  "test_fpr_at_threshold": 0.006922372461347842,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.028532608695652172,
+      "n": 736
+    },
+    "ddos": {
+      "recall": 0.0,
+      "n": 95144
+    },
+    "portscan": {
+      "recall": 0.07256121087153149,
+      "n": 158101
+    }
+  },
+  "val_fpr_at_threshold": 0.009851186673017275,
+  "val_auroc": 0.9877592301451474,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 9.217,
+  "score_seconds": 3.78,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "time_order_ok": true,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      1005665
+    ],
+    "allowed_rows": [
+      1005665,
+      1184243
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": false,
+    "contamination": "auto",
+    "max_features": 1.0,
+    "max_samples": 1024,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "random_state": 2,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "time",
+    "dataset": "cic_improved",
+    "scope": "full",
+    "seed": 2,
+    "heldout_family": null,
+    "n_features": 82,
+    "train": {
+      "n": 1184243,
+      "n_attack": 178578,
+      "families": {
+        "benign": 1005665,
+        "dos": 171634,
+        "brute_force": 6933,
+        "heartbleed": 11
+      }
+    },
+    "val": {
+      "n": 327002,
+      "n_attack": 68759,
+      "families": {
+        "benign": 258243,
+        "portscan": 68619,
+        "web_attack": 104,
+        "infiltration": 36
+      }
+    },
+    "test": {
+      "n": 513863,
+      "n_attack": 253981,
+      "families": {
+        "benign": 259882,
+        "portscan": 158101,
+        "ddos": 95144,
+        "botnet": 736
+      }
+    },
+    "days": {
+      "train": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "val": [
+        "Thu"
+      ],
+      "test": [
+        "Fri"
+      ]
+    },
+    "days_present": {
+      "train": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "val": [
+        "Thu"
+      ],
+      "test": [
+        "Fri"
+      ]
+    },
+    "families_unseen_in_train": [
+      "botnet",
+      "ddos",
+      "portscan"
+    ],
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 29079,
+    "test_rows_removed_overlap_with_train": 30533
+  }
+}

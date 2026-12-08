@@ -1,0 +1,148 @@
+{
+  "model": "logreg",
+  "split": "lofo:portscan",
+  "dataset": "cic",
+  "scope": "full",
+  "seed": 0,
+  "tag": "",
+  "auroc": 0.9274955113214571,
+  "auprc": 0.8413503052115151,
+  "attack_prevalence_test": 0.28559603510927395,
+  "threshold": 0.8643629550933838,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.41714212800087497,
+  "test_fpr_at_threshold": 0.010264015099069426,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.0,
+      "n": 213
+    },
+    "brute_force": {
+      "recall": 0.23233794610342315,
+      "n": 1373
+    },
+    "ddos": {
+      "recall": 0.9871888344964066,
+      "n": 19202
+    },
+    "dos": {
+      "recall": 0.8970861748295103,
+      "n": 29034
+    },
+    "heartbleed": {
+      "recall": 0.0,
+      "n": 2
+    },
+    "infiltration": {
+      "recall": 0.0,
+      "n": 6
+    },
+    "portscan": {
+      "recall": 0.007504280965651546,
+      "n": 59566
+    },
+    "web_attack": {
+      "recall": 0.0,
+      "n": 322
+    }
+  },
+  "val_fpr_at_threshold": 0.009997304915978935,
+  "val_auroc": 0.9948973835142518,
+  "heldout_family": "portscan",
+  "heldout_recall": 0.007504280965651546,
+  "fit_seconds": 54.603,
+  "score_seconds": 0.718,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      1701495,
+      1701495
+    ],
+    "allowed_rows": [
+      1467050,
+      1701495
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 0,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false,
+    "n_iter": 354,
+    "converged": true
+  },
+  "split_summary": {
+    "name": "lofo:portscan",
+    "dataset": "cic",
+    "scope": "full",
+    "seed": 0,
+    "heldout_family": "portscan",
+    "n_features": 76,
+    "train": {
+      "n": 1701495,
+      "n_attack": 234445,
+      "families": {
+        "benign": 1467050,
+        "dos": 135531,
+        "ddos": 89609,
+        "brute_force": 6406,
+        "web_attack": 1500,
+        "botnet": 1367,
+        "infiltration": 25,
+        "heartbleed": 7
+      }
+    },
+    "val": {
+      "n": 324717,
+      "n_attack": 50143,
+      "families": {
+        "benign": 274574,
+        "dos": 29036,
+        "ddos": 19202,
+        "brute_force": 1373,
+        "web_attack": 321,
+        "botnet": 204,
+        "infiltration": 5,
+        "heartbleed": 2
+      }
+    },
+    "test": {
+      "n": 384172,
+      "n_attack": 109718,
+      "families": {
+        "benign": 274454,
+        "portscan": 59566,
+        "dos": 29034,
+        "ddos": 19202,
+        "brute_force": 1373,
+        "web_attack": 322,
+        "botnet": 213,
+        "infiltration": 6,
+        "heartbleed": 2
+      }
+    },
+    "heldout_rows": 90255,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 39890,
+    "test_rows_removed_overlap_with_train": 70692
+  }
+}

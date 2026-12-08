@@ -1,0 +1,150 @@
+{
+  "model": "rf",
+  "split": "lofo:botnet",
+  "dataset": "cic",
+  "scope": "full",
+  "seed": 2,
+  "tag": "",
+  "auroc": 0.9848073805803572,
+  "auprc": 0.9775340582444413,
+  "attack_prevalence_test": 0.1594023026547642,
+  "threshold": 0.04175063021232792,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.9647223931098123,
+  "test_fpr_at_threshold": 0.010357159783159499,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.0,
+      "n": 1824
+    },
+    "brute_force": {
+      "recall": 0.9992716678805535,
+      "n": 1373
+    },
+    "ddos": {
+      "recall": 0.9997916883657952,
+      "n": 19202
+    },
+    "dos": {
+      "recall": 0.999896694214876,
+      "n": 29040
+    },
+    "heartbleed": {
+      "recall": 1.0,
+      "n": 2
+    },
+    "infiltration": {
+      "recall": 0.8333333333333334,
+      "n": 6
+    },
+    "portscan": {
+      "recall": 0.9959514170040485,
+      "n": 247
+    },
+    "web_attack": {
+      "recall": 0.9968944099378882,
+      "n": 322
+    }
+  },
+  "val_fpr_at_threshold": 0.009990811370564298,
+  "val_auroc": 0.99999280805259,
+  "heldout_family": "botnet",
+  "heldout_recall": 0.0,
+  "fit_seconds": 77.204,
+  "score_seconds": 0.714,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "heldout_in_train_or_val": 0,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      1763306
+    ],
+    "allowed_rows": [
+      1467050,
+      1763306
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 2,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "lofo:botnet",
+    "dataset": "cic",
+    "scope": "full",
+    "seed": 2,
+    "heldout_family": "botnet",
+    "n_features": 76,
+    "train": {
+      "n": 1763306,
+      "n_attack": 296256,
+      "families": {
+        "benign": 1467050,
+        "dos": 135531,
+        "ddos": 89609,
+        "portscan": 63178,
+        "brute_force": 6406,
+        "web_attack": 1500,
+        "infiltration": 25,
+        "heartbleed": 7
+      }
+    },
+    "val": {
+      "n": 324444,
+      "n_attack": 50192,
+      "families": {
+        "benign": 274252,
+        "dos": 29036,
+        "ddos": 19202,
+        "brute_force": 1373,
+        "web_attack": 321,
+        "portscan": 253,
+        "infiltration": 5,
+        "heartbleed": 2
+      }
+    },
+    "test": {
+      "n": 326319,
+      "n_attack": 52016,
+      "families": {
+        "benign": 274303,
+        "dos": 29040,
+        "ddos": 19202,
+        "botnet": 1824,
+        "brute_force": 1373,
+        "web_attack": 322,
+        "portscan": 247,
+        "infiltration": 6,
+        "heartbleed": 2
+      }
+    },
+    "heldout_rows": 1953,
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 53408,
+    "test_rows_removed_overlap_with_train": 53489
+  }
+}

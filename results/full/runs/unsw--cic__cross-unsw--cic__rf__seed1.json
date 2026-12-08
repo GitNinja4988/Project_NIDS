@@ -1,0 +1,138 @@
+{
+  "model": "rf",
+  "split": "cross:unsw->cic",
+  "dataset": "unsw->cic",
+  "scope": "full",
+  "seed": 1,
+  "tag": "",
+  "auroc": 0.44053324701978164,
+  "auprc": 0.15498083157577333,
+  "attack_prevalence_test": 0.1686575701536633,
+  "threshold": 0.8821327655450779,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.0022014205748153723,
+  "test_fpr_at_threshold": 0.11702435267722945,
+  "per_family_recall": {
+    "backdoor": {
+      "recall": 0.0,
+      "n": 1953
+    },
+    "dos": {
+      "recall": 0.0028044647576407674,
+      "n": 321630
+    },
+    "exploit": {
+      "recall": 0.0015870216892964204,
+      "n": 11342
+    },
+    "recon": {
+      "recall": 0.00017727549720237106,
+      "n": 90255
+    }
+  },
+  "val_fpr_at_threshold": 0.009928828749670503,
+  "val_auroc": 0.970885147087883,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 2.181,
+  "score_seconds": 2.123,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      128550
+    ],
+    "allowed_rows": [
+      72511,
+      128550
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "cross:unsw->cic",
+    "dataset": "unsw->cic",
+    "scope": "full",
+    "seed": 1,
+    "heldout_family": null,
+    "n_features": 12,
+    "train": {
+      "n": 128550,
+      "n_attack": 56039,
+      "families": {
+        "benign": 72511,
+        "exploit": 22997,
+        "other": 22509,
+        "recon": 7156,
+        "dos": 3080,
+        "backdoor": 297
+      }
+    },
+    "val": {
+      "n": 19580,
+      "n_attack": 8199,
+      "families": {
+        "benign": 11381,
+        "exploit": 3955,
+        "other": 2648,
+        "recon": 1023,
+        "dos": 520,
+        "backdoor": 53
+      }
+    },
+    "test": {
+      "n": 2520966,
+      "n_attack": 425180,
+      "families": {
+        "benign": 2095786,
+        "dos": 321630,
+        "recon": 90255,
+        "exploit": 11342,
+        "backdoor": 1953
+      }
+    },
+    "shared_features": [
+      "duration_s",
+      "fwd_pkts",
+      "bwd_pkts",
+      "fwd_bytes",
+      "bwd_bytes",
+      "fwd_pkt_len_mean",
+      "bwd_pkt_len_mean",
+      "flow_pkts_per_s",
+      "fwd_iat_mean_ms",
+      "bwd_iat_mean_ms",
+      "fwd_init_win",
+      "bwd_init_win"
+    ],
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 3109,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}

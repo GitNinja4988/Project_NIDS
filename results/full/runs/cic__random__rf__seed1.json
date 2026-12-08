@@ -1,0 +1,150 @@
+{
+  "model": "rf",
+  "split": "random",
+  "dataset": "cic",
+  "scope": "full",
+  "seed": 1,
+  "tag": "",
+  "auroc": 0.9999740056328219,
+  "auprc": 0.9998908625911319,
+  "attack_prevalence_test": 0.15499504709870732,
+  "threshold": 0.04460982139111397,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.9996824325665403,
+  "test_fpr_at_threshold": 0.00989154613203048,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.9802955665024631,
+      "n": 203
+    },
+    "brute_force": {
+      "recall": 0.9992716678805535,
+      "n": 1373
+    },
+    "ddos": {
+      "recall": 0.9997916883657952,
+      "n": 19202
+    },
+    "dos": {
+      "recall": 0.99996555643578,
+      "n": 29033
+    },
+    "heartbleed": {
+      "recall": 1.0,
+      "n": 2
+    },
+    "infiltration": {
+      "recall": 0.8333333333333334,
+      "n": 6
+    },
+    "portscan": {
+      "recall": 0.9958677685950413,
+      "n": 242
+    },
+    "web_attack": {
+      "recall": 0.9875776397515528,
+      "n": 322
+    }
+  },
+  "val_fpr_at_threshold": 0.00999912512211837,
+  "val_auroc": 0.999962059478742,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 59.907,
+  "score_seconds": 0.719,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      1764673
+    ],
+    "allowed_rows": [
+      1467050,
+      1764673
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "random",
+    "dataset": "cic",
+    "scope": "full",
+    "seed": 1,
+    "heldout_family": null,
+    "n_features": 76,
+    "train": {
+      "n": 1764673,
+      "n_attack": 297623,
+      "families": {
+        "benign": 1467050,
+        "dos": 135531,
+        "ddos": 89609,
+        "portscan": 63178,
+        "brute_force": 6406,
+        "web_attack": 1500,
+        "botnet": 1367,
+        "infiltration": 25,
+        "heartbleed": 7
+      }
+    },
+    "val": {
+      "n": 324702,
+      "n_attack": 50378,
+      "families": {
+        "benign": 274324,
+        "dos": 29038,
+        "ddos": 19202,
+        "brute_force": 1373,
+        "web_attack": 321,
+        "portscan": 242,
+        "botnet": 195,
+        "infiltration": 5,
+        "heartbleed": 2
+      }
+    },
+    "test": {
+      "n": 325062,
+      "n_attack": 50383,
+      "families": {
+        "benign": 274679,
+        "dos": 29033,
+        "ddos": 19202,
+        "brute_force": 1373,
+        "web_attack": 322,
+        "portscan": 242,
+        "botnet": 203,
+        "infiltration": 6,
+        "heartbleed": 2
+      }
+    },
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 53443,
+    "test_rows_removed_overlap_with_train": 53086
+  }
+}

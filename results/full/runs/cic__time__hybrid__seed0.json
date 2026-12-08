@@ -1,0 +1,131 @@
+{
+  "model": "hybrid",
+  "split": "time",
+  "dataset": "cic",
+  "scope": "full",
+  "seed": 0,
+  "tag": "",
+  "auroc": 0.9159184684864488,
+  "auprc": 0.8631107927287602,
+  "attack_prevalence_test": 0.38838645062312765,
+  "threshold": 0.005089491464690865,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.38436830835117775,
+  "test_fpr_at_threshold": 0.01304525189284898,
+  "per_family_recall": {
+    "botnet": {
+      "recall": 0.0,
+      "n": 1840
+    },
+    "ddos": {
+      "recall": 0.6426066102661449,
+      "n": 128013
+    },
+    "portscan": {
+      "recall": 0.023461293885337527,
+      "n": 89637
+    }
+  },
+  "val_fpr_at_threshold": 0.00996556201038641,
+  "val_auroc": 0.9864035710185637,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 106.953,
+  "score_seconds": 9.028,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "time_order_ok": true,
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      1527133,
+      1324353
+    ],
+    "allowed_rows": [
+      1324353,
+      1527133
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "supervised": "hgb",
+    "tau": 0.0,
+    "val_fallback_share": 0.0
+  },
+  "split_summary": {
+    "name": "time",
+    "dataset": "cic",
+    "scope": "full",
+    "seed": 0,
+    "heldout_family": null,
+    "n_features": 76,
+    "train": {
+      "n": 1527133,
+      "n_attack": 202780,
+      "families": {
+        "benign": 1324353,
+        "dos": 193617,
+        "brute_force": 9152,
+        "heartbleed": 11
+      }
+    },
+    "val": {
+      "n": 365731,
+      "n_attack": 2179,
+      "families": {
+        "benign": 363552,
+        "web_attack": 2143,
+        "infiltration": 36
+      }
+    },
+    "test": {
+      "n": 565133,
+      "n_attack": 219490,
+      "families": {
+        "benign": 345643,
+        "ddos": 128013,
+        "portscan": 89637,
+        "botnet": 1840
+      }
+    },
+    "days": {
+      "train": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "val": [
+        "Thu"
+      ],
+      "test": [
+        "Fri"
+      ]
+    },
+    "days_present": {
+      "train": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "val": [
+        "Thu"
+      ],
+      "test": [
+        "Fri"
+      ]
+    },
+    "families_unseen_in_train": [
+      "botnet",
+      "ddos",
+      "portscan"
+    ],
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 32379,
+    "test_rows_removed_overlap_with_train": 30590
+  }
+}

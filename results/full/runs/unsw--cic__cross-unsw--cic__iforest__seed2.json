@@ -1,0 +1,118 @@
+{
+  "model": "iforest",
+  "split": "cross:unsw->cic",
+  "dataset": "unsw->cic",
+  "scope": "full",
+  "seed": 2,
+  "tag": "",
+  "auroc": 0.701648962634202,
+  "auprc": 0.31869624574556416,
+  "attack_prevalence_test": 0.1686575701536633,
+  "threshold": 0.6440337621305561,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.5436521002869373,
+  "test_fpr_at_threshold": 0.1806878183173282,
+  "per_family_recall": {
+    "backdoor": {
+      "recall": 0.0010240655401945725,
+      "n": 1953
+    },
+    "dos": {
+      "recall": 0.7116593601343159,
+      "n": 321630
+    },
+    "exploit": {
+      "recall": 0.17210368541703402,
+      "n": 11342
+    },
+    "recon": {
+      "recall": 0.0033793141654201984,
+      "n": 90255
+    }
+  },
+  "val_fpr_at_threshold": 0.00993231959215962,
+  "val_auroc": 0.5266625585585532,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 0.311,
+  "score_seconds": 8.683,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      72511
+    ],
+    "allowed_rows": [
+      72511,
+      128550
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {},
+  "split_summary": {
+    "name": "cross:unsw->cic",
+    "dataset": "unsw->cic",
+    "scope": "full",
+    "seed": 2,
+    "heldout_family": null,
+    "n_features": 12,
+    "train": {
+      "n": 128550,
+      "n_attack": 56039,
+      "families": {
+        "benign": 72511,
+        "exploit": 22997,
+        "other": 22509,
+        "recon": 7156,
+        "dos": 3080,
+        "backdoor": 297
+      }
+    },
+    "val": {
+      "n": 19514,
+      "n_attack": 8137,
+      "families": {
+        "benign": 11377,
+        "exploit": 3943,
+        "other": 2595,
+        "recon": 1027,
+        "dos": 519,
+        "backdoor": 53
+      }
+    },
+    "test": {
+      "n": 2520966,
+      "n_attack": 425180,
+      "families": {
+        "benign": 2095786,
+        "dos": 321630,
+        "recon": 90255,
+        "exploit": 11342,
+        "backdoor": 1953
+      }
+    },
+    "shared_features": [
+      "duration_s",
+      "fwd_pkts",
+      "bwd_pkts",
+      "fwd_bytes",
+      "bwd_bytes",
+      "fwd_pkt_len_mean",
+      "bwd_pkt_len_mean",
+      "flow_pkts_per_s",
+      "fwd_iat_mean_ms",
+      "bwd_iat_mean_ms",
+      "fwd_init_win",
+      "bwd_init_win"
+    ],
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 3175,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}

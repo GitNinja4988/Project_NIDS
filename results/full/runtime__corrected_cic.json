@@ -1,0 +1,26 @@
+{
+  "job": "corrected_cic",
+  "datasets": [
+    "cic_improved"
+  ],
+  "splits": [
+    "random",
+    "time"
+  ],
+  "keep_ports": false,
+  "models": [
+    "logreg",
+    "rf",
+    "hgb",
+    "iforest",
+    "hybrid"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "scope": "full",
+  "elapsed_seconds": 0.03,
+  "n_runs": 30
+}

@@ -1,0 +1,141 @@
+{
+  "model": "rf",
+  "split": "cross:cic->unsw",
+  "dataset": "cic->unsw",
+  "scope": "full",
+  "seed": 2,
+  "tag": "",
+  "auroc": 0.3945390299915681,
+  "auprc": 0.3875332641257062,
+  "attack_prevalence_test": 0.43593914268145123,
+  "threshold": 0.043036148236607986,
+  "target_fpr": 0.01,
+  "recall_at_1pct_fpr": 0.06515902989489011,
+  "test_fpr_at_threshold": 0.07381488254325502,
+  "per_family_recall": {
+    "backdoor": {
+      "recall": 0.002857142857142857,
+      "n": 350
+    },
+    "dos": {
+      "recall": 0.08167770419426049,
+      "n": 3624
+    },
+    "exploit": {
+      "recall": 0.09768628030751035,
+      "n": 27056
+    },
+    "other": {
+      "recall": 0.051091307303073784,
+      "n": 26482
+    },
+    "recon": {
+      "recall": 0.0003563368571089203,
+      "n": 8419
+    }
+  },
+  "val_fpr_at_threshold": 0.009993137428771908,
+  "val_auroc": 0.9999627858494394,
+  "heldout_family": null,
+  "heldout_recall": null,
+  "fit_seconds": 38.765,
+  "score_seconds": 0.358,
+  "leakage": {
+    "train_test_overlap_rows": 0,
+    "train_val_overlap_rows": 0,
+    "id_columns_present": [],
+    "port_columns_present": [],
+    "meta_columns_present": [],
+    "passed": true
+  },
+  "preprocessing_check": {
+    "preprocessing_rows_seen": [
+      2142819
+    ],
+    "allowed_rows": [
+      1781418,
+      2142819
+    ],
+    "fit_on_train_only": true
+  },
+  "model_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 8,
+    "oob_score": false,
+    "random_state": 2,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "split_summary": {
+    "name": "cross:cic->unsw",
+    "dataset": "cic->unsw",
+    "scope": "full",
+    "seed": 2,
+    "heldout_family": null,
+    "n_features": 12,
+    "train": {
+      "n": 2142819,
+      "n_attack": 361401,
+      "families": {
+        "benign": 1781418,
+        "dos": 273385,
+        "recon": 76716,
+        "exploit": 9640,
+        "backdoor": 1660
+      }
+    },
+    "val": {
+      "n": 308135,
+      "n_attack": 48757,
+      "families": {
+        "benign": 259378,
+        "dos": 46941,
+        "exploit": 1445,
+        "backdoor": 202,
+        "recon": 169
+      }
+    },
+    "test": {
+      "n": 151239,
+      "n_attack": 65931,
+      "families": {
+        "benign": 85308,
+        "exploit": 27056,
+        "other": 26482,
+        "recon": 8419,
+        "dos": 3624,
+        "backdoor": 350
+      }
+    },
+    "shared_features": [
+      "duration_s",
+      "fwd_pkts",
+      "bwd_pkts",
+      "fwd_bytes",
+      "bwd_bytes",
+      "fwd_pkt_len_mean",
+      "bwd_pkt_len_mean",
+      "flow_pkts_per_s",
+      "fwd_iat_mean_ms",
+      "bwd_iat_mean_ms",
+      "fwd_init_win",
+      "bwd_init_win"
+    ],
+    "drop_ports": true,
+    "val_rows_removed_overlap_with_train": 70012,
+    "test_rows_removed_overlap_with_train": 0
+  }
+}
